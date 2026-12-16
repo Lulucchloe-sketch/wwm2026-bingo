@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《燕雲十六聲》一週年 BINGO</title><meta name="description" content="一般版／地獄版，你中了幾格？"><meta property="og:title" content="《燕雲十六聲》一週年 BINGO"><meta property="og:description" content="想知道你在《燕雲十六聲》裡是80%的江湖路人？還是0.00001%的地獄級修羅大神？來玩看看 BINGO吧！"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}
+body{margin:0;font-family:'LXGW WenKai TC','Noto Serif TC','Songti TC',serif;min-height:100vh;background:#f7f3ec;color:#2b2622}
+main{width:100%;max-width:560px;margin:auto;padding:22px 14px 36px;position:relative}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:clamp(27px,7.4vw,40px);margin:12px 0 10px;letter-spacing:2px;font-weight:700;color:#2b2622}
+.intro{line-height:1.9;font-size:16px;color:#2b2622}
+.modebox{border:1px solid #2b2622;padding:16px 14px 18px;margin:22px 0;background:#fffcf6}
+.modebox h2{margin:0 0 4px;font-size:21px;letter-spacing:4px}
+.modebox p{margin:0 0 14px;line-height:1.75;font-size:14px;opacity:.85}
+.strips{display:flex;gap:9px;justify-content:center}
+.strip{position:relative;flex:1;max-width:104px;min-height:238px;writing-mode:vertical-rl;letter-spacing:10px;font-size:27px;font-weight:700;color:#2b2622;background:#f7f3ec;border:1px solid #2b2622;display:flex;align-items:center;justify-content:center;padding:18px 6px 52px;overflow:hidden}
+.strip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;background:#8b2323;border-top:7px solid #2b2622}
+.strip.hellstrip{background:#2b2622;color:#f7f3ec}
+button{font-family:inherit;border:1.5px solid #2b2622;background:#fffcf6;color:#2b2622;padding:11px 18px;font-size:16px;cursor:pointer;font-weight:700;letter-spacing:2px}
+button:active{transform:translateY(1px)}
+.bigbtn{display:block;width:100%;padding:16px;font-size:20px;background:#8b2323;color:#f7f3ec;border-color:#8b2323;margin:22px 0;letter-spacing:6px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button.active{background:#8b2323;color:#f7f3ec;border-color:#8b2323}
+.sub{opacity:.85;margin-bottom:6px;letter-spacing:2px}
+.stats{font-size:17px;margin:10px 0 12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%}
+.cell{min-width:0;overflow:hidden;word-break:break-all;aspect-ratio:1;padding:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(10px,2.9vw,15px);line-height:1.35;cursor:pointer;user-select:none;white-space:pre-line;background:#fffcf6;border:1px solid #2b2622;color:#2b2622}
+body.hell .cell{background:#2b2622;border:1px solid #2b2622;color:#f7f3ec}
+body.normal .cell.center{background:#efe7da}body.hell .cell.center{background:#3a332e}
+body.normal .cell.marked{background:#e8d5cf;color:#2b2622;font-weight:700}
+body.normal .cell.marked.bingo{background:#8b2323;color:#f7f3ec}
+body.hell .cell.marked{background:#5a4a44;color:#f7f3ec;font-weight:700}
+body.hell .cell.marked.bingo{background:#8b2323;color:#f7f3ec}
+.cell.pop{animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1.04)}}
+.analysis{margin-top:14px;line-height:1.8;font-size:15px;border:1px solid #2b2622;padding:12px;background:#fffcf6}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.actions button{flex:1 1 42%}
+.resultcard{display:flex;gap:16px;border:1px solid #2b2622;padding:18px;background:#fffcf6;margin:16px 0;align-items:stretch}
+.resultstrip{position:relative;writing-mode:vertical-rl;letter-spacing:12px;font-size:34px;font-weight:700;padding:22px 14px 58px;color:#2b2622;background:#f7f3ec;border:1px solid #2b2622;display:flex;align-items:center;justify-content:center;min-height:250px;overflow:hidden}
+.resultstrip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:#8b2323;border-top:8px solid #2b2622}
+body.hell .resultstrip{background:#2b2622;color:#f7f3ec}
+.resultbody{flex:1;line-height:1.95;font-size:16px}.resultbody h2{margin:0 0 8px;letter-spacing:3px}
+.follow{display:block;text-align:center;border:1px solid #2b2622;padding:14px;margin-top:16px;color:inherit;text-decoration:none;line-height:1.7;background:#fffcf6}
+footer{text-align:center;opacity:.75;margin-top:24px;font-size:13px;line-height:1.7}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(43,38,34,.9);z-index:50;padding:20px;overflow:auto;text-align:center}
+#lightbox.on{display:block}#lightbox img{max-width:100%}
+#lightbox p{color:#f7f3ec;line-height:1.7}
+@media (min-width:768px){
+ main{max-width:740px;margin:38px auto;padding:44px 48px;border:1px solid #2b2622;background:#fffcf6}
+ h1{font-size:50px;text-align:center}.intro{text-align:center;font-size:18px}
+ .sub,.stats{text-align:center}.tabs{justify-content:center}.tabs button{padding:12px 36px;font-size:18px}
+ .modebox{padding:24px 28px}.modebox h2,.modebox p{text-align:center}
+ .strip{min-height:300px;font-size:34px}
+ .grid{gap:8px}.cell{font-size:16px;padding:10px}.cell:hover{transform:translateY(-2px)}
+ .analysis{text-align:center;font-size:17px}.resultstrip{font-size:42px;min-height:320px}
+ .resultbody{font-size:19px}.bigbtn{font-size:23px;padding:19px}
+}
+
+body.normal{background:#f7f3ec url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><g fill='none' stroke='%238b2323' stroke-width='2' opacity='0.55'><path d='M0 320 L90 210 L150 260 L240 150 L330 250 L420 170 L520 280 L600 220'/><path d='M0 350 L120 260 L220 320 L340 230 L470 320 L600 270'/><path d='M480 60 q30 40 10 80 q40-10 60 20'/><circle cx='500' cy='90' r='7'/><circle cx='530' cy='130' r='6'/><circle cx='470' cy='120' r='5'/></g></svg>") top right/520px auto no-repeat}
+body.hell{background:#7a1f16 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><g fill='none' stroke='%238b2323' stroke-width='2' opacity='0.55'><path d='M0 320 L90 210 L150 260 L240 150 L330 250 L420 170 L520 280 L600 220'/><path d='M0 350 L120 260 L220 320 L340 230 L470 320 L600 270'/><path d='M480 60 q30 40 10 80 q40-10 60 20'/><circle cx='500' cy='90' r='7'/><circle cx='530' cy='130' r='6'/><circle cx='470' cy='120' r='5'/></g></svg>") top right/520px auto no-repeat;color:#f7f3ec}
+main{border:2px solid #8b2323;outline:1px solid #8b2323;outline-offset:6px;background:rgba(255,252,246,.94);margin-top:18px;margin-bottom:18px}
+body.hell main{background:rgba(247,243,236,.96);color:#2b2622;border-color:#e8d5cf;outline-color:#e8d5cf}
+main::before{content:"燕雲十六聲 · 一週年";position:absolute;right:8px;top:90px;writing-mode:vertical-rl;font-size:11px;letter-spacing:4px;color:#8b2323;opacity:.65}
+main::after{content:"江湖地位";position:absolute;left:8px;top:90px;writing-mode:vertical-rl;font-size:11px;letter-spacing:4px;color:#8b2323;opacity:.65}
+@media (min-width:768px){main{border:2px solid #8b2323;background:rgba(255,252,246,.96)}body.hell main{background:rgba(247,243,236,.97)}}
+body.hell{background-color:#7a1f16}
+#challenge-btn{width:100%;padding:16px;font-size:19px;letter-spacing:4px}
+#challenge-btn.to-hell{background:#7a1f16;color:#f7f3ec;border-color:#7a1f16}
+#challenge-btn.to-normal{background:#f7f3ec;color:#2b2622;border:2px solid #8b2323}
+</style></head><body class="normal"><main>
+
+<section class="screen on" id="screen-lp">
+<h1>《燕雲十六聲》一週年 BINGO</h1>
+<p class="intro">江湖走了一年，你留下了多少痕跡？<br>勾選你完成過的事，看看你是江湖路人，還是地獄級修羅大神。</p>
+<div class="modebox"><h2>一般版</h2><p>適合大多數玩家，勾選你已完成的項目，看看你勝過多少 % 的玩家。</p>
+<div class="strips"><div class="strip">江湖路人</div><div class="strip">初入江湖</div><div class="strip">燕雲常客</div><div class="strip">江湖老手</div></div></div>
+<div class="modebox"><h2>地獄版</h2><p>給不服輸的你。每一格都是傳說，能中幾格，全看你的江湖地位。</p>
+<div class="strips"><div class="strip hellstrip">地獄遊客</div><div class="strip hellstrip">地獄常客</div><div class="strip hellstrip">地獄修羅</div><div class="strip hellstrip">地獄之神</div></div></div>
+<button class="bigbtn" onclick="show('game')">馬上開始 →</button>
+<footer>「非官方，興趣向同人作品，與遊戲官方無關」<br>Threads @artheaven28</footer>
+</section>
+
+<section class="screen" id="screen-game">
+<h1>《燕雲十六聲》BINGO</h1><div class="sub" id="sub">一般版 · 你中了幾格？</div>
+<div class="tabs"><button id="tab-normal" class="active" onclick="setMode('normal')">一般版</button><button id="tab-hell" onclick="setMode('hell')">地獄版</button></div>
+<div class="stats" id="stats"></div>
+<div class="gridwrap"><div class="grid" id="grid"></div></div>
+<div class="analysis" id="analysis"></div>
+<div class="actions"><button onclick="reset()">重新開始</button><button onclick="showResult()">看結果 →</button></div>
+<footer>「非官方，興趣向同人作品，與遊戲官方無關」<br>Threads @artheaven28</footer>
+</section>
+
+<section class="screen" id="screen-result">
+<h1>你的江湖地位</h1>
+<div class="resultcard"><div class="resultstrip" id="result-title">江湖路人</div>
+<div class="resultbody"><div id="result-text"></div></div></div>
+<div class="actions"><button id="challenge-btn" onclick="challenge()" class="to-hell">挑戰地獄版</button></div>
+<div class="actions"><button onclick="download()">下載分享卡</button><button onclick="replay()">重玩一次</button>
+<button onclick="shareThreads()">分享至 Threads</button><button onclick="copyLink()">複製連結</button></div>
+<div class="stats" id="toast"></div>
+<a class="follow" href="https://www.threads.com/@artheaven28?hl=zh-tw" target="_blank" rel="noopener">追蹤我 Threads 看燕雲美照<br>Threads @artheaven28</a>
+<footer>「非官方，興趣向同人作品，與遊戲官方無關」<br>Threads @artheaven28</footer>
+</section>
+</main>
+<div id="lightbox" onclick="this.classList.remove('on')"><p>長按圖片儲存／分享<br>（1080 × 1350 分享卡）</p><img id="lightbox-img" alt="BINGO 分享卡"></div>
+<script>
+const DATA={"normal": ["任止戈達飛花\n(不含渡塵墟)", "任一地圖\n萬事知 達50%", "朋友名單\n有50人", "任一原因\n被夾嘴一次", "被清河的鵝\n擊殺過一次", "風華值\n達 50,000", "使用雲染\n染過一套衣服", "加入同一個百業\n最少待180天", "加入醉花陰\n同時擁有\n四位俠緣", "十抽一粒八音", "完成任一期\n單一流派挑戰", "俠緣結緣\n最少180天", "大保底\n出一粒八音", "師徒值\n達4級", "偷拍趙二\n（晉中原）", "任一俠境試劍\n上榜一次750名內", "使用太極\n扔過NPC入水", "解天賦失敗\n重開過二十次", "完成一整套流派\n含裝備+心法6重", "擁有一把\n藏音武器\n(不分一二代)", "一劍可當萬師1~3", "取得任一門派\n當選徽章", "聞音 有一把武器\n或 一個奇術特效", "打麻將\n贏過一次256倍", "參加過一次戲樂\n拍照片或跳舞"], "hell": ["任俠境試劍\n上榜20名內", "朋友名單\n有130人", "完成三套流派\n裝備+心法6重", "十抽出\n三~四粒八音", "最少四個或以上\n門派當選徽章", "完成每期\n全流派挑戰", "風華值\n達 200,000以上", "任一原因\n夾嘴五次", "一劍可當萬師4", "聞音 有四把武器\n或 四個奇術特效", "師徒值達7級", "同一個百業\n待滿365天", "單抽出兩粒八音\n(不使用如意值)", "課金買凝華染膏\n超過十次", "有四把以上\n藏音武器", "打麻將贏過\n天胡 或 地胡", "上過無傷榜排名", "情義林 最少\n四位朋友 有八級", "萬事知\n全部地圖 達100%", "俠緣已結\n最少365天", "萬相集 熱度\n超過100萬+", "被課金懸賞一次", "任止戈達無我\n(不含渡塵墟)", "開DLSS 5", "扶搖錄\n節點到 凌絕頂"]};
+const LEVELS={"normal": [2, 4, 3, 3, 2, 4, 2, 3, 2, 4, 3, 3, 1, 2, 3, 4, 2, 3, 2, 4, 2, 4, 3, 4, 2], "hell": [3, 2, 3, 3, 3, 4, 3, 3, 3, 4, 3, 4, 1, 3, 2, 4, 3, 3, 4, 4, 2, 4, 3, 4, 4]};let mode='normal';let marked={normal:new Set(),hell:new Set()};
+try{const saved=JSON.parse(localStorage.getItem('wwm2026-bingo')||'{}');['normal','hell'].forEach(m=>{if(Array.isArray(saved[m]))marked[m]=new Set(saved[m].filter(i=>Number.isInteger(i)&&i>=0&&i<25))})}catch(e){}
+function save(){try{localStorage.setItem('wwm2026-bingo',JSON.stringify({normal:[...marked.normal],hell:[...marked.hell]}))}catch(e){}}
+const lines=[...Array(5)].flatMap((_,r)=>[[0,1,2,3,4].map(c=>r*5+c),[0,1,2,3,4].map(rr=>rr*5+r)]).concat([[0,6,12,18,24],[4,8,12,16,20]]);
+const TITLES={normal:['江湖路人','初入江湖','燕雲常客','江湖老手'],hell:['地獄遊客','地獄常客','地獄修羅','地獄之神']};
+function tierFor(n){const pct=n/25*100;return pct>=80?3:pct>=50?2:pct>=20?1:0}
+function titleFor(m,n){return TITLES[m][tierFor(n)]}
+const PROB={1:.92,2:.72,3:.45,4:.22};const DIST={};
+function simulate(m){if(DIST[m])return DIST[m];let seed=m==='normal'?12345:67890;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const counts=new Array(26).fill(0);const N=20000;
+for(let n=0;n<N;n++){let c=0;LEVELS[m].forEach(l=>{if(rnd()<PROB[l])c++});counts[c]++}
+DIST[m]=counts.map(c=>c/N);return DIST[m]}
+function estimateBelow(m,n){return simulate(m).slice(0,n).reduce((a,b)=>a+b,0)*100}
+function bingoCount(){return lines.filter(l=>l.every(i=>marked[mode].has(i))).length}
+function show(name){['lp','game','result'].forEach(s=>document.getElementById('screen-'+s).classList.toggle('on',s===name));window.scrollTo(0,0)}
+function setMode(m){mode=m;document.body.className=m;document.getElementById('sub').textContent=m==='normal'?'一般版 · 你中了幾格？':'地獄版 · 你中了幾格？';
+document.getElementById('tab-normal').classList.toggle('active',m==='normal');document.getElementById('tab-hell').classList.toggle('active',m==='hell');render()}
+function render(){const g=document.getElementById('grid');g.innerHTML='';
+DATA[mode].forEach((t,i)=>{const d=document.createElement('div');d.className='cell'+(i===12?' center':'')+(marked[mode].has(i)?' marked':'');d.textContent=t;
+d.onclick=()=>{marked[mode].has(i)?marked[mode].delete(i):marked[mode].add(i);save();render()};g.appendChild(d)});
+const done=lines.filter(l=>l.every(i=>marked[mode].has(i)));const bingo=done.length;
+const inBingo=new Set(done.flat());
+document.querySelectorAll('.cell').forEach((el,i)=>el.classList.toggle('bingo',inBingo.has(i)));
+const doneKey=mode+':'+done.map(l=>l.join(',')).join('|');
+if(doneKey!==window._doneKey){const prev=new Set(((window._doneKey||'').split(':')[1]||'').split('|').filter(Boolean));
+done.forEach(l=>{if(!prev.has(l.join(',')))l.forEach(i=>document.querySelectorAll('.cell')[i].classList.add('pop'))});
+window._doneKey=doneKey}
+document.getElementById('stats').textContent=`中了 ${marked[mode].size} 格 · ${bingo} 條線`+(bingo?' · BINGO！':'');
+showAnalysis()}
+function showAnalysis(){const n=marked[mode].size;const d=simulate(mode);
+const below=estimateBelow(mode,n);const atLeast=k=>d.slice(k).reduce((a,b)=>a+b,0)*100;
+document.getElementById('analysis').innerHTML=n?`大約勝過 <b>${below.toFixed(0)}%</b> 玩家（按難度估算）<br>估算分布：中 5 格或以上 ${atLeast(5).toFixed(0)}% · 中9格或以上 ${atLeast(9).toFixed(0)}% · 全中25格 ${atLeast(25).toFixed(1)}%`:'勾選你已完成的項目，看看你勝過多少 % 的玩家'}
+function showResult(){const n=marked[mode].size;const bingo=bingoCount();
+const rt=document.getElementById('result-title');rt.textContent=titleFor(mode,n);rt.className='resultstrip tier'+tierFor(n);
+document.getElementById('result-text').innerHTML=`${mode==='hell'?'地獄版':'一般版'}<br>中了 <b>${n} 格（${Math.round(n/25*100)}%）</b><br>${bingo} 條線${bingo?' · BINGO！':''}<br>大約勝過 <b>${estimateBelow(mode,n).toFixed(0)}%</b> 玩家（按難度估算）`;
+const cb=document.getElementById('challenge-btn');cb.textContent=mode==='normal'?'挑戰地獄版':'挑戰一般版';cb.className=mode==='normal'?'to-hell':'to-normal';
+show('result')}
+function challenge(){setMode(mode==='normal'?'hell':'normal');show('game')}
+function replay(){marked[mode].clear();save();render();show('game')}
+function reset(){marked[mode].clear();save();render()}
+function download(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+const hell=mode==='hell';x.fillStyle='#f7f3ec';x.fillRect(0,0,1080,1350);
+x.fillStyle='#2b2622';x.font='bold 58px "LXGW WenKai TC",serif';x.textAlign='center';x.fillText('《燕雲十六聲》BINGO',540,90);
+const bingoLines=bingoCount();
+x.font='30px sans-serif';x.fillText((hell?'地獄版':'一般版')+` · 中了 ${marked[mode].size} 格 · ${bingoLines} 條線`+(bingoLines?' · BINGO！':''),540,140);
+DATA[mode].forEach((t,i)=>{const r=Math.floor(i/5),col=i%5,px=40+col*200,py=180+r*200;
+const inB=new Set(lines.filter(l=>l.every(j=>marked[mode].has(j))).flat());x.fillStyle=inB.has(i)?'#8b2323':marked[mode].has(i)?(hell?'#5a4a44':'#e8d5cf'):(hell?'#2b2622':'#fffcf6');x.strokeStyle='#2b2622';
+x.beginPath();x.roundRect(px,py,192,192,18);x.fill();x.stroke();
+x.fillStyle=inB.has(i)?'#f7f3ec':hell?'#f7f3ec':'#2b2622';x.font='24px sans-serif';
+const words=t.replace(/\n/g,' ');let line='',yy=py+70;
+for(const ch of words){if(x.measureText(line+ch).width>170){x.fillText(line,px+96,yy);yy+=34;line=ch}else line+=ch}
+x.fillText(line,px+96,yy);});
+const n=marked[mode].size;
+x.fillStyle='#2b2622';x.font='bold 34px sans-serif';
+x.fillText(`中了 ${n} 格（${Math.round(n/25*100)}%）· 稱號「${titleFor(mode,n)}」`,540,1232);
+x.font='26px sans-serif';x.fillText(`大約勝過 ${estimateBelow(mode,n).toFixed(0)}% 玩家（按難度估算）`,540,1272);
+x.font='24px sans-serif';x.fillText('Threads @artheaven28',540,1318);
+const url=c.toDataURL('image/png');
+document.getElementById('lightbox-img').src=url;document.getElementById('lightbox').classList.add('on');
+const a=document.createElement('a');a.download='wwm2026-bingo-'+mode+'.png';a.href=url;a.click()}
+function resultText(){const n=marked[mode].size;const bingo=bingoCount();
+return `想知道你在《燕雲十六聲》裡是80%的江湖路人？還是0.00001%的地獄級修羅大神？\n我玩了${mode==='hell'?'地獄版':'一般版'} BINGO，中了 ${n} 格（${Math.round(n/25*100)}%），${bingo} 條線，稱號「${titleFor(mode,n)}」！\n來玩看看 BINGO吧！\n${location.href.split('#')[0]}`}
+function shareThreads(){window.open('https://www.threads.net/intent/post?text='+encodeURIComponent(resultText()),'_blank')}
+async function copyText(text,okMsg){const toast=document.getElementById('toast');
+try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}
+else{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw new Error('copy failed')}
+toast.textContent=okMsg}catch(e){toast.textContent='複製唔到，請手動複製連結'}}
+function copyLink(){copyText(location.href.split('#')[0],'已複製連結')}
+render();
+</script></body></html>
