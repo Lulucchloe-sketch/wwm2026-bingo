@@ -1,68 +1,60 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>《燕雲十六聲》一週年 BINGO</title><meta name="description" content="一般版／地獄版，你中了幾格？"><meta property="og:title" content="《燕雲十六聲》一週年 BINGO"><meta property="og:description" content="想知道你在《燕雲十六聲》裡是80%的江湖路人？還是0.00001%的地獄級修羅大神？來玩看看 BINGO吧！"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}
-body{margin:0;font-family:'LXGW WenKai TC','Noto Serif TC','Songti TC',serif;min-height:100vh;background:#f7f3ec;color:#2b2622}
-main{width:100%;max-width:560px;margin:auto;padding:22px 14px 36px;position:relative}
-.screen{display:none}.screen.on{display:block}
-h1{font-size:clamp(27px,7.4vw,40px);margin:12px 0 10px;letter-spacing:2px;font-weight:700;color:#2b2622}
-.intro{line-height:1.9;font-size:16px;color:#2b2622}
-.modebox{border:1px solid #2b2622;padding:16px 14px 18px;margin:22px 0;background:#fffcf6}
-.modebox h2{margin:0 0 4px;font-size:21px;letter-spacing:4px}
-.modebox p{margin:0 0 14px;line-height:1.75;font-size:14px;opacity:.85}
-.strips{display:flex;gap:9px;justify-content:center}
-.strip{position:relative;flex:1;max-width:104px;min-height:238px;writing-mode:vertical-rl;letter-spacing:10px;font-size:27px;font-weight:700;color:#2b2622;background:#f7f3ec;border:1px solid #2b2622;display:flex;align-items:center;justify-content:center;padding:18px 6px 52px;overflow:hidden}
-.strip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;background:#8b2323;border-top:7px solid #2b2622}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:'LXGW WenKai TC','Noto Serif TC','Songti TC',serif;font-size:16px;line-height:1.7;min-height:100vh;color:#2b2622;background:#f7f3ec}
+body.hell{background:#7a1f16}
+main{position:relative;width:calc(100% - 32px);max-width:1120px;margin:24px auto;padding:32px 16px;background:rgba(247,243,236,.97);border:1px solid #8b2323;outline:1px solid #8b2323;outline-offset:8px;text-align:left}
+main::before{content:"燕雲十六聲 · 一週年";position:absolute;right:8px;top:96px;writing-mode:vertical-rl;font-size:12px;letter-spacing:4px;color:#8b2323;opacity:.6}
+main::after{content:"江湖地位";position:absolute;left:8px;top:96px;writing-mode:vertical-rl;font-size:12px;letter-spacing:4px;color:#8b2323;opacity:.6}
+body.normal{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><g fill='none' stroke='%238b2323' stroke-width='2' opacity='0.35'><path d='M0 320 L90 210 L150 260 L240 150 L330 250 L420 170 L520 280 L600 220'/><path d='M0 350 L120 260 L220 320 L340 230 L470 320 L600 270'/><path d='M480 60 q30 40 10 80 q40-10 60 20'/><circle cx='500' cy='90' r='7'/><circle cx='530' cy='130' r='6'/></g></svg>");background-repeat:no-repeat;background-position:top right;background-size:520px auto}
+body.hell{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><g fill='none' stroke='%23f7f3ec' stroke-width='2' opacity='0.25'><path d='M0 320 L90 210 L150 260 L240 150 L330 250 L420 170 L520 280 L600 220'/><path d='M0 350 L120 260 L220 320 L340 230 L470 320 L600 270'/></g></svg>");background-repeat:no-repeat;background-position:top right;background-size:520px auto}
+.screen{display:none;max-width:720px}.screen.on{display:block}
+h1{font-size:32px;line-height:1.4;margin:0 0 8px;letter-spacing:2px;font-weight:700;text-align:left}
+.intro{margin:0 0 48px;line-height:1.7}
+.modebox{margin:0 0 48px;padding:0}
+.modebox h2{margin:0 0 8px;font-size:16px;letter-spacing:8px;color:#8b2323}
+.modebox p{margin:0 0 24px;line-height:1.7;max-width:640px}
+.strips{display:flex;gap:16px}
+.strip{position:relative;flex:1;min-height:256px;writing-mode:vertical-rl;letter-spacing:16px;font-size:32px;font-weight:700;color:#2b2622;background:#f7f3ec;border:1px solid #2b2622;display:flex;align-items:center;justify-content:center;padding:24px 8px 64px;overflow:hidden}
+.strip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32px;background:#8b2323;border-top:8px solid #2b2622}
 .strip.hellstrip{background:#2b2622;color:#f7f3ec}
-button{font-family:inherit;border:1.5px solid #2b2622;background:#fffcf6;color:#2b2622;padding:11px 18px;font-size:16px;cursor:pointer;font-weight:700;letter-spacing:2px}
-button:active{transform:translateY(1px)}
-.bigbtn{display:block;width:100%;padding:16px;font-size:20px;background:#8b2323;color:#f7f3ec;border-color:#8b2323;margin:22px 0;letter-spacing:6px}
-.tabs{display:flex;gap:8px;margin:14px 0}.tabs button.active{background:#8b2323;color:#f7f3ec;border-color:#8b2323}
-.sub{opacity:.85;margin-bottom:6px;letter-spacing:2px}
-.stats{font-size:17px;margin:10px 0 12px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%}
-.cell{min-width:0;overflow:hidden;word-break:break-all;aspect-ratio:1;padding:5px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(10px,2.9vw,15px);line-height:1.35;cursor:pointer;user-select:none;white-space:pre-line;background:#fffcf6;border:1px solid #2b2622;color:#2b2622}
-body.hell .cell{background:#2b2622;border:1px solid #2b2622;color:#f7f3ec}
-body.normal .cell.center{background:#efe7da}body.hell .cell.center{background:#3a332e}
-body.normal .cell.marked{background:#e8d5cf;color:#2b2622;font-weight:700}
-body.normal .cell.marked.bingo{background:#8b2323;color:#f7f3ec}
+button{font-family:inherit;font-size:16px;line-height:1.7;min-height:48px;border:1px solid #2b2622;background:#f7f3ec;color:#2b2622;padding:8px 24px;cursor:pointer;font-weight:700;letter-spacing:2px}
+.bigbtn{display:block;width:100%;min-height:64px;background:#8b2323;color:#f7f3ec;border-color:#8b2323;margin:0 0 48px;letter-spacing:8px}
+.tabs{display:flex;gap:16px;margin:24px 0}
+.tabs button{flex:1}
+.tabs button.active{background:#8b2323;color:#f7f3ec;border-color:#8b2323}
+.sub{margin:0 0 8px;letter-spacing:2px;color:#8b2323}
+.stats{margin:0 0 16px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.cell{min-width:0;aspect-ratio:4/5;padding:4px 2px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.6;cursor:pointer;user-select:none;white-space:pre-line;word-break:normal;overflow-wrap:break-word;background:#f7f3ec;border:1px solid #2b2622;color:#2b2622}
+body.hell .cell{background:#2b2622;color:#f7f3ec}
+body.normal .cell.marked{background:#e8d5cf;font-weight:700}
 body.hell .cell.marked{background:#5a4a44;color:#f7f3ec;font-weight:700}
-body.hell .cell.marked.bingo{background:#8b2323;color:#f7f3ec}
+.cell.marked.bingo{background:#8b2323;color:#f7f3ec}
 .cell.pop{animation:pop .55s ease}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1.04)}}
-.analysis{margin-top:14px;line-height:1.8;font-size:15px;border:1px solid #2b2622;padding:12px;background:#fffcf6}
-.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.actions button{flex:1 1 42%}
-.resultcard{display:flex;gap:16px;border:1px solid #2b2622;padding:18px;background:#fffcf6;margin:16px 0;align-items:stretch}
-.resultstrip{position:relative;writing-mode:vertical-rl;letter-spacing:12px;font-size:34px;font-weight:700;padding:22px 14px 58px;color:#2b2622;background:#f7f3ec;border:1px solid #2b2622;display:flex;align-items:center;justify-content:center;min-height:250px;overflow:hidden}
-.resultstrip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:#8b2323;border-top:8px solid #2b2622}
-body.hell .resultstrip{background:#2b2622;color:#f7f3ec}
-.resultbody{flex:1;line-height:1.95;font-size:16px}.resultbody h2{margin:0 0 8px;letter-spacing:3px}
-.follow{display:block;text-align:center;border:1px solid #2b2622;padding:14px;margin-top:16px;color:inherit;text-decoration:none;line-height:1.7;background:#fffcf6}
-footer{text-align:center;opacity:.75;margin-top:24px;font-size:13px;line-height:1.7}
-#lightbox{display:none;position:fixed;inset:0;background:rgba(43,38,34,.9);z-index:50;padding:20px;overflow:auto;text-align:center}
-#lightbox.on{display:block}#lightbox img{max-width:100%}
-#lightbox p{color:#f7f3ec;line-height:1.7}
-@media (min-width:768px){
- main{max-width:740px;margin:38px auto;padding:44px 48px;border:1px solid #2b2622;background:#fffcf6}
- h1{font-size:50px;text-align:center}.intro{text-align:center;font-size:18px}
- .sub,.stats{text-align:center}.tabs{justify-content:center}.tabs button{padding:12px 36px;font-size:18px}
- .modebox{padding:24px 28px}.modebox h2,.modebox p{text-align:center}
- .strip{min-height:300px;font-size:34px}
- .grid{gap:8px}.cell{font-size:16px;padding:10px}.cell:hover{transform:translateY(-2px)}
- .analysis{text-align:center;font-size:17px}.resultstrip{font-size:42px;min-height:320px}
- .resultbody{font-size:19px}.bigbtn{font-size:23px;padding:19px}
-}
-
-body.normal{background:#f7f3ec url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><g fill='none' stroke='%238b2323' stroke-width='2' opacity='0.55'><path d='M0 320 L90 210 L150 260 L240 150 L330 250 L420 170 L520 280 L600 220'/><path d='M0 350 L120 260 L220 320 L340 230 L470 320 L600 270'/><path d='M480 60 q30 40 10 80 q40-10 60 20'/><circle cx='500' cy='90' r='7'/><circle cx='530' cy='130' r='6'/><circle cx='470' cy='120' r='5'/></g></svg>") top right/520px auto no-repeat}
-body.hell{background:#7a1f16 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><g fill='none' stroke='%238b2323' stroke-width='2' opacity='0.55'><path d='M0 320 L90 210 L150 260 L240 150 L330 250 L420 170 L520 280 L600 220'/><path d='M0 350 L120 260 L220 320 L340 230 L470 320 L600 270'/><path d='M480 60 q30 40 10 80 q40-10 60 20'/><circle cx='500' cy='90' r='7'/><circle cx='530' cy='130' r='6'/><circle cx='470' cy='120' r='5'/></g></svg>") top right/520px auto no-repeat;color:#f7f3ec}
-main{border:2px solid #8b2323;outline:1px solid #8b2323;outline-offset:6px;background:rgba(255,252,246,.94);margin-top:18px;margin-bottom:18px}
-body.hell main{background:rgba(247,243,236,.96);color:#2b2622;border-color:#e8d5cf;outline-color:#e8d5cf}
-main::before{content:"燕雲十六聲 · 一週年";position:absolute;right:8px;top:90px;writing-mode:vertical-rl;font-size:11px;letter-spacing:4px;color:#8b2323;opacity:.65}
-main::after{content:"江湖地位";position:absolute;left:8px;top:90px;writing-mode:vertical-rl;font-size:11px;letter-spacing:4px;color:#8b2323;opacity:.65}
-@media (min-width:768px){main{border:2px solid #8b2323;background:rgba(255,252,246,.96)}body.hell main{background:rgba(247,243,236,.97)}}
-body.hell{background-color:#7a1f16}
-#challenge-btn{width:100%;padding:16px;font-size:19px;letter-spacing:4px}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.analysis{margin:24px 0 0;line-height:1.7}
+.actions{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap}
+.actions button{flex:1 1 40%}
+#challenge-btn{width:100%;min-height:64px;letter-spacing:4px}
 #challenge-btn.to-hell{background:#7a1f16;color:#f7f3ec;border-color:#7a1f16}
-#challenge-btn.to-normal{background:#f7f3ec;color:#2b2622;border:2px solid #8b2323}
+#challenge-btn.to-normal{background:#f7f3ec;color:#2b2622;border:1px solid #8b2323}
+.resultcard{display:flex;gap:24px;margin:24px 0 0;align-items:stretch}
+.resultstrip{position:relative;writing-mode:vertical-rl;letter-spacing:16px;font-size:32px;font-weight:700;padding:24px 16px 64px;color:#2b2622;background:#f7f3ec;border:1px solid #2b2622;display:flex;align-items:center;justify-content:center;min-height:256px;overflow:hidden}
+.resultstrip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32px;background:#8b2323;border-top:8px solid #2b2622}
+body.hell .resultstrip{background:#2b2622;color:#f7f3ec}
+.resultbody{flex:1;line-height:1.7}
+.follow{display:block;min-height:48px;border:1px solid #8b2323;padding:16px 24px;margin-top:24px;color:#8b2323;text-decoration:none;line-height:1.7}
+footer{margin-top:48px;font-size:12px;line-height:1.7;opacity:.75;text-align:left}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(43,38,34,.92);z-index:50;padding:24px;overflow:auto;text-align:center}
+#lightbox.on{display:block}#lightbox img{max-width:100%}
+#lightbox p{color:#f7f3ec}
+@media (min-width:768px){
+ main{width:calc(100% - 96px);margin:48px auto;padding:48px}
+ .cell{font-size:16px;padding:8px}
+ .strip{min-height:320px}
+}
 </style></head><body class="normal"><main>
 
 <section class="screen on" id="screen-lp">
